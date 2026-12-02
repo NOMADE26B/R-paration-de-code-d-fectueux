@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Composant Carte de Prix Réutilisable</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background-color: #f4f4f9;
+      padding: 20px;
+    }
+
+    /* Conteneur pour aligner plusieurs cartes */
+    #pricing-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+    }
+
+    .pricing {
+      width: 100%;
+      max-width: 300px;
+      background-color: #fff;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); /* Correction de box-shdow */
+      border-radius: 8px;
+      padding: 20px;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .title {
+      font-size: 22px;
+      font-weight: bold;
+      margin: 0 0 10px 0;
+      color: #333;
+    }
+
+    .price {
+      font-size: 20px;
+      font-weight: bold;
+      color: #16a34a;
+      margin: 0 0 15px 0;
+    }
+
+    .features {
+      list-style: none;
+      padding-left: 0;
+      margin: 0 0 20px 0;
+    }
+
+    .features li {
+      padding: 8px 0;
+      border-bottom: 1px solid #eee;
+      color: #555;
+    }
+
+    .features li:last-child {
+      border-bottom: none;
+    }
+
+    .btn {
+      background-color: #2563eb;
+      color: white;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+      font-weight: 500;
+      cursor: pointer; /* Rend le bouton visuellement interactif */
+      width: 100%;
+      transition: background-color 0.2s ease, transform 0.1s ease;
+    }
+
+    .btn:hover {
+      background-color: #1d4ed8;
+    }
+
+    .btn:active {
+      transform: scale(0.98); /* Retour visuel au clic */
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Conteneur où les cartes seront injectées -->
+  <div id="pricing-container"></div>
+
+  <script>
+    /**
+     * Composant réutilisable Card
+     * @param {string} title - Le nom de l'offre
+     * @param {string} price - Le tarif affiché
+     * @param {string[]} features - Liste des avantages
+     * @param {string} buttonText - Texte du bouton (optionnel)
+     */
+    function Card(title, price, features, buttonText = "Start Trial") {
+      // Création du conteneur principal
+      const card = document.createElement('div');
+      card.className = 'pricing';
+
+      // Création de la liste des fonctionnalités
+      const featuresList = features.map(feature => `<li>${feature}</li>`).join('');
+
+      // Injection de la structure HTML corrigée
+      card.innerHTML = `
+        <div>
+          <h2 class="title">${title}</h2>
+          <p class="price">${price}</p>
+          <ul class="features">
+            ${featuresList}
+          </ul>
+        </div>
+        <button class="btn">${buttonText}</button>
+      `;
+
+      // Gestion de l'interactivité du bouton
+      const button = card.querySelector('.btn');
+      button.addEventListener('click', () => {
+        alert(`Vous avez sélectionné l'offre : ${title} (${price})`);
+      });
+
+      return card;
+    }
+
+    // Exemple d'utilisation du composant pour générer plusieurs cartes
+    const container = document.getElementById('pricing-container');
+
+    container.appendChild(Card(
+      "Basic Plan",
+      "$9.99 /month",
+      ["1 GB Storage", "Basic Support", "All Core Features"]
+    ));
+
+    container.appendChild(Card(
+      "Pro Plan",
+      "$19.99 /month",
+      ["50 GB Storage", "Priority 24/7 Support", "Advanced Analytics", "Custom Domain"],
+      "Choose Pro"
+    ));
+  </script>
+
+</body>
+</html>
